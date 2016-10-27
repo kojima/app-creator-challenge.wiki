@@ -276,7 +276,30 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   }
   ```
 画面内への画像の描画は、スプライトバッチ(SpriteBatch)に情報を渡して行います。
+
+実行して確認すると、バケツが画面中央下に表示されるのが確認できますが、何も操作できません。
 #### タッチでバケツを移動
+`render`メソッド内に以下のコードを追加して、タッチでバケツを移動させられるようにします:
+  ``` java
+  @Override
+  public void render() {
+      // ..途中省略..
+
+      // 新しいバッチを開始して、バケツとすべての雨粒を描画します
+      batch.begin();
+      batch.draw(bucketImage, bucket.x, bucket.y);
+      batch.end();
+
+      // ユーザーの入力を処理します
+      if(Gdx.input.isTouched()) {
+          Vector3 touchPos = new Vector3();
+          touchPos.set(Gdx.input.getX(), Gdx.input.getY(), 0);
+          camera.unproject(touchPos);
+          bucket.x = touchPos.x - 64 / 2;
+      }
+  }
+  ```
+上記のコードでは、タッチが発生しているかどうかを確認し、タッチが発生している場合にはタッチの位置をカメラの座標空間内の位置に変換し、変換後の位置をバケツの位置として設定しています
 ### 水滴の追加
 ### クリーンアップ
 
@@ -406,10 +429,6 @@ public class Drop extends ApplicationAdapter {
          camera.unproject(touchPos);
          bucket.x = touchPos.x - 64 / 2;
       }
-
-      // バケツが画面内に留まるように制御します
-      if(bucket.x < 0) bucket.x = 0;
-      if(bucket.x > 800 - 64) bucket.x = 800 - 64;
 
       // 新しい雨粒を生成すべきかチェックします
       if(TimeUtils.nanoTime() - lastDropTime > 1000000000) spawnRaindrop();
