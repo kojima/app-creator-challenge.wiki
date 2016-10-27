@@ -322,7 +322,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   private long lastDropTime;
   ```
 このフィールドを使って、前回画面に水滴を追加した時間を記録し、それからどれだけの時間が経過したのかをチェックします。
-2. 次に`Drop`クラスに、以下の`spawnRaindrop`メソッドを追加します:
+2. `Drop`クラスに、以下の`spawnRaindrop`メソッドを追加します:
   ``` java
   @Override
   public void create() {
@@ -347,7 +347,51 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
 `spawnRaindrop`メソッドでは、水滴が画面内の横方向のランダムの位置に生成されるように設定しています。縦方向の位置は画面上端に設定しています。水滴のサイズは、画像サイズと同じ64x64です。
 
 また、水滴を生成した時間を`lastDropTime`に記録しています。
+3. `onCreate`メソッドの末尾に、以下のコードを追加します:
+  ``` java
+  public void create() {
+      ..途中省略..
 
+      // 水滴用の配列を生成し、最初の水滴を生成します
+      raindrops = new Array<Rectangle>();
+      spawnRaindrop();
+  }
+  ```
+４． `render`メソッドの末尾に、以下のコードを追加します:
+  ``` java
+  @Override
+  public void render() {
+      // ..途中省略..
+
+      // 新しい水滴を生成すべきかチェックします
+      if(TimeUtils.nanoTime() - lastDropTime > 1000000000) spawnRaindrop();
+  }
+  ```
+前回水滴を生成してから1秒(1000000000ナノ秒)以上経過しているかチェックし、経過している場合は、新しい水滴を生成する`spawnRaindrop`メソッドを呼び出しています
+5. 4で追加したコードの下に、さらに以下のコードを追加します:
+  ``` java
+  @Override
+  public void render() {
+      // ..途中省略..
+
+      // 新しい水滴を生成すべきかチェックします
+      if(TimeUtils.nanoTime() - lastDropTime > 1000000000) spawnRaindrop();
+
+      // 水滴を下に動かします。
+      // 画面下端に到達した雨粒や、バケツに触れた水滴は削除します。
+      // 水滴がバケツに触れた場合は、水滴の効果音を再生します。
+      Iterator<Rectangle> iter = raindrops.iterator();
+      while(iter.hasNext()) {
+          Rectangle raindrop = iter.next();
+          raindrop.y -= 200 * Gdx.graphics.getDeltaTime();
+          if(raindrop.y + 64 < 0) iter.remove();
+          if(raindrop.overlaps(bucket)) {
+              dropSound.play();
+              iter.remove();
+          }
+      }
+  }
+  ```
 ### クリーンアップ
 
 
@@ -407,7 +451,7 @@ public class Drop extends ApplicationAdapter {
 
    @Override
    public void create() {
-      // 64ピクセル x 64ピクセルの雨粒とバケツの画像を読み込みます
+      // 64ピクセル x 64ピクセルの水滴とバケツの画像を読み込みます
       dropImage = new Texture(Gdx.files.internal("droplet.png"));
       bucketImage = new Texture(Gdx.files.internal("bucket.png"));
 
@@ -431,7 +475,7 @@ public class Drop extends ApplicationAdapter {
       bucket.width = 64;
       bucket.height = 64;
 
-      // 雨粒用の配列を生成し、最初の雨粒を生成します
+      // 水滴用の配列を生成し、最初の水滴を生成します
       raindrops = new Array<Rectangle>();
       spawnRaindrop();
    }
@@ -477,12 +521,12 @@ public class Drop extends ApplicationAdapter {
          bucket.x = touchPos.x - 64 / 2;
       }
 
-      // 新しい雨粒を生成すべきかチェックします
+      // 新しい水滴を生成すべきかチェックします
       if(TimeUtils.nanoTime() - lastDropTime > 1000000000) spawnRaindrop();
 
-      // 雨粒を下に動かします。
-      // 画面下端に到達した雨粒や、バケツに触れた雨粒は削除します。
-      // 雨粒がバケツに触れた場合は、水滴の効果音を再生します。
+      // 水滴を下に動かします。
+      // 画面下端に到達した雨粒や、バケツに触れた水滴は削除します。
+      // 水滴がバケツに触れた場合は、水滴の効果音を再生します。
       Iterator<Rectangle> iter = raindrops.iterator();
       while(iter.hasNext()) {
          Rectangle raindrop = iter.next();
