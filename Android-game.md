@@ -36,7 +36,7 @@
 3. 「ゲームプロジェクトを作成」の5のDestinationで指定した場所を選択して、「OK」をクリック
 4. 新しいウィンドウが開き、プロジェクトが表示される
 
-## スタータークラスを設定する
+## `AndroidLauncher`クラスの変更 (スタータークラスを設定する)
 1. Android Studioのプロジェクトタブから`AndroidLauncher.java`を探し出し、ダブルクリック(画像参照)<br/>
 <img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/project-androidlauncher.png" height="320" style="margin: 16px">
 2. `AndroidLauncher.java`の`onCreate`メソッドを以下のように変更する:
