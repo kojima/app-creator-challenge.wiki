@@ -151,8 +151,8 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
       private Texture bucketImage;
       private Sound dropSound;
       private Music rainMusic;
-      private OrthographicCamera camera;
-      private SpriteBatch batch;
+      private OrthographicCamera camera;  // ← このコードを追加します
+      private SpriteBatch batch;          // ← このコードを追加します
       // ..以下省略..
   ```
 2. `onCreate`メソッドの末尾に以下のようにコードを追加します:
@@ -190,7 +190,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
       private Music rainMusic;
       private OrthographicCamera camera;
       private SpriteBatch batch;
-      private Rectangle bucket;
+      private Rectangle bucket;  // ← このコードを追加します
       // ..以下省略..
   ```
 2. `onCreate`メソッドの末尾に以下のようにコードを追加します:
@@ -314,7 +314,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
       private OrthographicCamera camera;
       private SpriteBatch batch;
       private Rectangle bucket;
-      private Array<Rectangle> raindrops;
+      private Array<Rectangle> raindrops;  // ← このコードを追加します
       // ..以下省略..
   ```
 また、水滴を画面内に一定間隔で追加するために、以下のプライベートフィールドも`private Array<Rectangle> raindrops;`の下に追加します:
