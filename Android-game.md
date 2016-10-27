@@ -269,7 +269,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
      // レンダリングするよう命令します
      batch.setProjectionMatrix(camera.combined);
 
-     // 新しいバッチを開始して、バケツとすべての雨粒を描画します
+     // 新しいバッチを開始して、バケツを描画します
      batch.begin();
      batch.draw(bucketImage, bucket.x, bucket.y);
      batch.end();
@@ -285,7 +285,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   public void render() {
       // ..途中省略..
 
-      // 新しいバッチを開始して、バケツとすべての雨粒を描画します
+      // 新しいバッチを開始して、バケツを描画します
       batch.begin();
       batch.draw(bucketImage, bucket.x, bucket.y);
       batch.end();
@@ -301,6 +301,53 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   ```
 上記のコードでは、タッチが発生しているかどうかを確認し、タッチが発生している場合にはタッチの位置をカメラの座標空間内の位置に変換し、変換後の位置をバケツの位置として設定しています
 ### 水滴の追加
+画面内に水滴を追加します
+1. 最初に、水滴の位置を管理するための配列を用意します。水滴は画面内に複数表示するため、配列を使って管理します。`private Rectangle bucket;`の下に以下のように新しいプライベートフィールドを追加します:
+  ``` java
+
+  // ..以上省略..
+  public class Drop extends ApplicationAdapter {
+      private Texture dropImage;
+      private Texture bucketImage;
+      private Sound dropSound;
+      private Music rainMusic;
+      private OrthographicCamera camera;
+      private SpriteBatch batch;
+      private Rectangle bucket;
+      private Array<Rectangle> raindrops;
+      // ..以下省略..
+  ```
+また、水滴を画面内に一定間隔で追加するために、以下のプライベートフィールドも`private Array<Rectangle> raindrops;`の下に追加します:
+  ``` java
+  private long lastDropTime;
+  ```
+このフィールドを使って、前回画面に水滴を追加した時間を記録し、それからどれだけの時間が経過したのかをチェックします。
+2. 次に`Drop`クラスに、以下の`spawnRaindrop`メソッドを追加します:
+  ``` java
+  @Override
+  public void create() {
+      // ..途中省略..
+  }
+
+  private void spawnRaindrop() {
+      Rectangle raindrop = new Rectangle();
+      raindrop.x = MathUtils.random(0, 800-64);
+      raindrop.y = 480;
+      raindrop.width = 64;
+      raindrop.height = 64;
+      raindrops.add(raindrop);
+      lastDropTime = TimeUtils.nanoTime();
+  }
+
+  @Override
+  public void render() {
+      // ..途中省略..
+  }
+  ```
+`spawnRaindrop`メソッドでは、水滴が画面内の横方向のランダムの位置に生成されるように設定しています。縦方向の位置は画面上端に設定しています。水滴のサイズは、画像サイズと同じ64x64です。
+
+また、水滴を生成した時間を`lastDropTime`に記録しています。
+
 ### クリーンアップ
 
 
