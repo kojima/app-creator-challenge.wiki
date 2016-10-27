@@ -122,7 +122,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
 
      @Override
      public void create() {
-        // 64ピクセル x 64ピクセルの雨粒とバケツの画像を読み込みます
+        // 64ピクセル x 64ピクセルの水滴とバケツの画像を読み込みます
         dropImage = new Texture(Gdx.files.internal("droplet.png"));
         bucketImage = new Texture(Gdx.files.internal("bucket.png"));
 
@@ -159,7 +159,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   ``` java
   @Override
   public void create() {
-      // 64ピクセル x 64ピクセルの雨粒とバケツの画像を読み込みます
+      // 64ピクセル x 64ピクセルの水滴とバケツの画像を読み込みます
       dropImage = new Texture(Gdx.files.internal("droplet.png"));
       bucketImage = new Texture(Gdx.files.internal("bucket.png"));
 
@@ -197,7 +197,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   ``` java
   @Override
   public void create() {
-      // 64ピクセル x 64ピクセルの雨粒とバケツの画像を読み込みます
+      // 64ピクセル x 64ピクセルの水滴とバケツの画像を読み込みます
       dropImage = new Texture(Gdx.files.internal("droplet.png"));
       bucketImage = new Texture(Gdx.files.internal("bucket.png"));
 
@@ -301,7 +301,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   ```
 上記のコードでは、タッチが発生しているかどうかを確認し、タッチが発生している場合にはタッチの位置をカメラの座標空間内の位置に変換し、変換後の位置をバケツの位置として設定しています
 ### 水滴の追加
-画面内に水滴を追加します
+画面内に水滴を追加します<br/>
 1. 最初に、水滴の位置を管理するための配列を用意します。水滴は画面内に複数表示するため、配列を使って管理します。`private Rectangle bucket;`の下に以下のように新しいプライベートフィールドを追加します:
   ``` java
 
@@ -321,7 +321,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   ``` java
   private long lastDropTime;
   ```
-このフィールドを使って、前回画面に水滴を追加した時間を記録し、それからどれだけの時間が経過したのかをチェックします。
+このフィールドを使って、前回画面に水滴を追加した時間を記録し、それからどれだけの時間が経過したのかをチェックします<br/>
 2. `Drop`クラスに、以下の`spawnRaindrop`メソッドを追加します:
   ``` java
   @Override
@@ -346,7 +346,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   ```
 `spawnRaindrop`メソッドでは、水滴が画面内の横方向のランダムの位置に生成されるように設定しています。縦方向の位置は画面上端に設定しています。水滴のサイズは、画像サイズと同じ64x64です。
 
-また、水滴を生成した時間を`lastDropTime`に記録しています。
+また、水滴を生成した時間を`lastDropTime`に記録しています<br/>
 3. `onCreate`メソッドの末尾に、以下のコードを追加します:
   ``` java
   public void create() {
@@ -367,7 +367,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
       if(TimeUtils.nanoTime() - lastDropTime > 1000000000) spawnRaindrop();
   }
   ```
-前回水滴を生成してから1秒(1000000000ナノ秒)以上経過しているかチェックし、経過している場合は、新しい水滴を生成する`spawnRaindrop`メソッドを呼び出しています
+前回水滴を生成してから1秒(1000000000ナノ秒)以上経過しているかチェックし、経過している場合は、新しい水滴を生成する`spawnRaindrop`メソッドを呼び出しています<br/>
 5. 4で追加したコードの下に、さらに以下のコードを追加します:
   ``` java
   @Override
@@ -378,7 +378,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
       if(TimeUtils.nanoTime() - lastDropTime > 1000000000) spawnRaindrop();
 
       // 水滴を下に動かします。
-      // 画面下端に到達した雨粒や、バケツに触れた水滴は削除します。
+      // 画面下端に到達した水滴や、バケツに触れた水滴は削除します。
       // 水滴がバケツに触れた場合は、水滴の効果音を再生します。
       Iterator<Rectangle> iter = raindrops.iterator();
       while(iter.hasNext()) {
@@ -400,7 +400,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
 6. 最後に、`raindrops`配列中の各水滴の位置情報を使い、SpriteBatchを使って水滴画像を画面に描画します。`render`メソッドのSpriteBatchの部分に以下のコードを追加します:
 ``` java
 
-  // 新しいバッチを開始して、バケツとすべての雨粒を描画します
+  // 新しいバッチを開始して、バケツとすべての水滴を描画します
   batch.begin();
   batch.draw(bucketImage, bucket.x, bucket.y);
   for(Rectangle raindrop: raindrops) {                // ← このコードを追加します
@@ -540,7 +540,7 @@ public class Drop extends ApplicationAdapter {
       // レンダリングするよう命令します
       batch.setProjectionMatrix(camera.combined);
 
-      // 新しいバッチを開始して、バケツとすべての雨粒を描画します
+      // 新しいバッチを開始して、バケツとすべての水滴を描画します
       batch.begin();
       batch.draw(bucketImage, bucket.x, bucket.y);
       for(Rectangle raindrop: raindrops) {
@@ -560,7 +560,7 @@ public class Drop extends ApplicationAdapter {
       if(TimeUtils.nanoTime() - lastDropTime > 1000000000) spawnRaindrop();
 
       // 水滴を下に動かします。
-      // 画面下端に到達した雨粒や、バケツに触れた水滴は削除します。
+      // 画面下端に到達した水滴や、バケツに触れた水滴は削除します。
       // 水滴がバケツに触れた場合は、水滴の効果音を再生します。
       Iterator<Rectangle> iter = raindrops.iterator();
       while(iter.hasNext()) {
