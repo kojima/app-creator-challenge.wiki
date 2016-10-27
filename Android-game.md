@@ -392,8 +392,43 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
       }
   }
   ```
-### クリーンアップ
+`raindrops`配列からそれぞれの水滴の現在の位置を取り出し、`raindrop.y -= 200 * Gdx.graphics.getDeltaTime();`により水滴の次の位置を計算しています。
 
+`if(raindrop.y + 64 < 0) iter.remove();`では、水滴が画面下端に到達したら、水滴を削除しています。
+
+`raindrop.overlaps(bucket)`で水滴がバケツに触れているかどうかをチェックし、触れている場合は水滴の効果音を再生し、水滴を削除しています。<br/>
+6. 最後に、`raindrops`配列中の各水滴の位置情報を使い、SpriteBatchを使って水滴画像を画面に描画します。`render`メソッドのSpriteBatchの部分に以下のコードを追加します:
+``` java
+
+  // 新しいバッチを開始して、バケツとすべての雨粒を描画します
+  batch.begin();
+  batch.draw(bucketImage, bucket.x, bucket.y);
+  for(Rectangle raindrop: raindrops) {                // ← このコードを追加します
+      batch.draw(dropImage, raindrop.x, raindrop.y);  // ← このコードを追加します
+  }                                                   // ← このコードを追加します
+  batch.end();
+```
+### クリーンアップ
+アプリが終了した際に、読み込んだゲームアセット等が適切に破棄されるように`dispose`メソッドに以下のようにコードを追加します:
+  ``` java
+
+  @Override
+  public void dispose() {
+      // 読み込んだリソースを破棄します
+      dropImage.dispose();
+      bucketImage.dispose();
+      dropSound.dispose();
+      rainMusic.dispose();
+      batch.dispose();
+  }
+  ```
+
+## ゲーム完成！
+実行してみましょう。
+
+画面を指でタッチすると、バケツが移動することが確認できます。また、バケツと水滴が触れると、水滴が落ちる効果音が鳴って水滴が消えることが確認できます。
+
+これまでに書いたコードをもう一度見直して、ゲームの仕組みを解明してみましょう。
 
 ## ソースコード全体
 今回作成したゲームの全ソースコードは以下の通りです:
