@@ -36,6 +36,12 @@
 3. 「ゲームプロジェクトを作成」の5のDestinationで指定した場所を選択して、「OK」をクリック
 4. 新しいウィンドウが開き、プロジェクトが表示される
 
+## プロジェクトの実行
+1. AndroidスマートフォンをPCに接続する
+2. 実行ボタンをクリック(画像参照)
+3. 1で接続したスマートフォンを選択して、「Finish」をクリック(画像参照)
+4. 背景が赤く、左下にアイコンが表示された画面がスマートフォンに表示されます(表示までに時間がかかります)
+
 ## `AndroidLauncher`クラスの変更 (スタータークラスを設定する)
 1. Android Studioのプロジェクトタブから`AndroidLauncher.java`を探し出し、ダブルクリック(画像参照)<br/>
 <img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/project-androidlauncher.png" height="320" style="margin: 16px">
