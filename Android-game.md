@@ -492,8 +492,8 @@ public class Drop extends ApplicationAdapter {
    private Texture bucketImage;
    private Sound dropSound;
    private Music rainMusic;
-   private SpriteBatch batch;
    private OrthographicCamera camera;
+   private SpriteBatch batch;
    private Rectangle bucket;
    private Array<Rectangle> raindrops;
    private long lastDropTime;
