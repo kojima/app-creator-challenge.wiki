@@ -242,7 +242,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   public void render() {
      // スクリーンをダーク・ブルーに塗りつぶします。
      // glClearColorの引数は、赤/緑/青/透明度の4つで、
-     // 0から1の範囲の小数でします。指定した色が画面色になります。
+     // 0から1の範囲の小数で指定します。指定した色が画面色になります。
      Gdx.gl.glClearColor(0, 0, 0.2f, 1);
      Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
   }
@@ -253,7 +253,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   public void render() {
      // スクリーンをダーク・ブルーに塗りつぶします。
      // glClearColorの引数は、赤/緑/青/透明度の4つで、
-     // 0から1の範囲の小数でします。指定した色が画面色になります。
+     // 0から1の範囲の小数で指定します。指定した色が画面色になります。
      Gdx.gl.glClearColor(0, 0, 0.2f, 1);
      Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
@@ -269,7 +269,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   public void render() {
      // スクリーンをダーク・ブルーに塗りつぶします。
      // glClearColorの引数は、赤/緑/青/透明度の4つで、
-     // 0から1の範囲の小数でします。指定した色が画面色になります。
+     // 0から1の範囲の小数で指定します。指定した色が画面色になります。
      Gdx.gl.glClearColor(0, 0, 0.2f, 1);
      Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
@@ -540,7 +540,7 @@ public class Drop extends ApplicationAdapter {
    public void render() {
       // スクリーンをダーク・ブルーに塗りつぶします。
       // glClearColorの引数は、赤/緑/青/透明度の4つで、
-      // 0から1の範囲の小数でします。指定した色が画面色になります。
+      // 0から1の範囲の小数で指定します。指定した色が画面色になります。
       Gdx.gl.glClearColor(0, 0, 0.2f, 1);
       Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
