@@ -67,6 +67,8 @@ public class AndroidLauncher extends AndroidApplication {
 1. Android Studioのプロジェクトタブから__assets__フォルダを探し出し、右クリック(画像参照)<br/>
 <img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/project-assets.png" height="320" style="margin: 16px">
 2. 表示されたポップアップ中の__Show in Explorer__をクリック
+3. 表示されたエクスプローラー中の__asset__フォルダをダブルクリック
+4. 「準備」の3で展開したフォルダ中の__ゲームアセット__フォルダから__bucket.png__、__droplet.png__、__drop.wav__、__rain.mp3__を__asset__フォルダ内にコピーする(画像参照)
 
 ## `Drop`クラスの変更 (ゲームコードの実装)
 Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダブルクリック(画像参照)<br/>
