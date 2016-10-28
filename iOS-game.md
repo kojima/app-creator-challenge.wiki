@@ -277,6 +277,7 @@ override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         private func spawnRaindrop() {
         // ..以下省略..
     ```
+
 ## ゲーム完成！
 実行してみましょう。
 
@@ -444,26 +445,6 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
             dl.run(SKAction.sequence([SKAction.moveBy(x:  0, y: -size.height - 64, duration: 2.0),
                                       SKAction.removeFromParent()]))
             addChild(dl)
-        }
-    }
-}
-```
-
-``` swift
-override func update(_ currentTime: TimeInterval) {
-    if bucket.position.x < -size.width * 0.5 {
-        bucket.position.x = -size.width * 0.5
-    }
-    if bucket.position.x > size.width * 0.5 {
-        bucket.position.x = size.width * 0.5
-    }
-    if let data = motionManager.accelerometerData {
-        if fabs(data.acceleration.y) > 0.2 {
-            if UIApplication.shared.statusBarOrientation == .landscapeLeft {
-                bucket.position.x += 5 * (data.acceleration.y > 0 ? 1: -1)
-            } else {
-                bucket.position.x -= 5 * (data.acceleration.y > 0 ? 1: -1)
-            }
         }
     }
 }
