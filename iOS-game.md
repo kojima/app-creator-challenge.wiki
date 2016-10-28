@@ -273,6 +273,7 @@ override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
             }
         }
 
+        // 新しい水滴を追加する
         private func spawnRaindrop() {
         // ..以下省略..
     ```
