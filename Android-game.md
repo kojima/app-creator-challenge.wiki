@@ -14,12 +14,12 @@
 
 ## ゲームプロジェクトを作成
 1. 「準備」の3で展開したフォルダ中の libGDX.bat ファイルをダブルクリックする(画像参照)<br/>
-<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/libgdx-bat.png" height="240" style="margin: 16px">
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/libgdx-bat.png" height="240" style="margin: 16px"/>
 2. 以下のウィンドウが起動する:<br/>
-<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/libgdx-setup.png" height="320" style="margin: 16px">
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/libgdx-setup.png" height="320" style="margin: 16px"/>
 3. Android Studioを起動し、「File > Other Settings > Default Project Structure...」をクリック
 4. Android SDK location のパスをコピーする(画像参照)<br/>
-<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/android-studio-project-structure.png" height="320" style="margin: 16px">
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/android-studio-project-structure.png" height="320" style="margin: 16px"/>
 5. 2で起動したウィンドウに以下の内容を入力する:
  * Name: __drop__
  * Package: __com.example.drop__
@@ -44,7 +44,7 @@
 
 ## `AndroidLauncher`クラスの変更 (スタータークラスを設定する)
 1. Android Studioのプロジェクトタブから`AndroidLauncher.java`を探し出し、ダブルクリック(画像参照)<br/>
-<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/project-androidlauncher.png" height="320" style="margin: 16px">
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/project-androidlauncher.png" height="320" style="margin: 16px"/>
 2. `AndroidLauncher.java`の`onCreate`メソッドを以下のように変更する:
 
 ``` java
@@ -71,14 +71,15 @@ public class AndroidLauncher extends AndroidApplication {
 
 ## ゲームアセットの追加
 1. Android Studioのプロジェクトタブから__assets__フォルダを探し出し、右クリック(画像参照)<br/>
-<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/project-assets.png" height="320" style="margin: 16px">
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/project-assets.png" height="320" style="margin: 16px"/>
 2. 表示されたポップアップ中の__Show in Explorer__をクリック
 3. 表示されたエクスプローラー中の__asset__フォルダをダブルクリック
-4. 「準備」の3で展開したフォルダ中の__ゲームアセット__フォルダから__bucket.png__、__droplet.png__、__drop.wav__、__rain.mp3__を__asset__フォルダ内にコピーする(画像参照)
+4. 「準備」の3で展開したフォルダ中の__ゲームアセット__フォルダから__bucket.png__、__droplet.png__、__drop.wav__、__rain.mp3__を__asset__フォルダ内にコピーする(画像参照)<br/>
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/copy-game-assets.png" height="320" style="margin: 16px"/>
 
 ## `Drop`クラスの変更 (ゲームコードの実装)
 Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダブルクリック(画像参照)<br/>
-<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/project-drop.png" height="320" style="margin: 16px">
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/project-drop.png" height="320" style="margin: 16px"/>
 
 ### コードの初期化
 `Drop.java`のコードの内容を削除し、一旦以下の状態にします:
