@@ -83,32 +83,33 @@
 ## `GameScene`クラスの変更 (ゲームコードの実装)
 ### クリーンアップ
 サンプルコードを削除し、一旦以下の状態にする:
-    ``` swift
-    //
-    //  GameScene.swift
-    //  drop
-    //
-    //  Created by Hidenori Kojima on 2016/10/25.
-    //  Copyright © 2016年 Hidenori Kojima. All rights reserved.
-    //
+  ``` swift
 
-    import SpriteKit
-    import GameplayKit
+  //
+  //  GameScene.swift
+  //  drop
+  //
+  //  Created by Hidenori Kojima on 2016/10/25.
+  //  Copyright © 2016年 Hidenori Kojima. All rights reserved.
+  //
 
-    class GameScene: SKScene {
+  import SpriteKit
+  import GameplayKit
 
-        override func didMove(to view: SKView) {
-        }
+  class GameScene: SKScene {
+
+      override func didMove(to view: SKView) {
+      }
 
 
-        override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        }
+      override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+      }
 
-        override func update(_ currentTime: TimeInterval) {
-            // Called before each frame is rendered
-        }
-    }
-    ```
+      override func update(_ currentTime: TimeInterval) {
+          // Called before each frame is rendered
+      }
+  }
+  ```
 ### ゲームアセットの読み込み
 1. コードを以下のように追加し、ゲームで使用するアセット(画像)を読み込む:
     ``` swift
