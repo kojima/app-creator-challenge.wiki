@@ -200,7 +200,7 @@ override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
 3. 実行すると、水滴が1秒毎に画面上から降ってくることが確認できますが、水滴とバケツが触れてもまだ何も起こりません
 
 ### 水滴とバケツの衝突判定
-1. bucket(バケツ)とdroplet(水滴)に以下のように衝突設定を行います:
+1. 以下のように`GameScene`クラスにコードを追加して、bucket(バケツ)とdroplet(水滴)の衝突設定を行います:
     ``` swift
     // ..以上省略..
     class GameScene: SKScene, SKPhysicsContactDelegate {
