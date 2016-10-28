@@ -202,7 +202,7 @@ override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
 ### 水滴とバケツの衝突判定
 1. 以下のように`GameScene`クラスにコードを追加して、bucket(バケツ)とdroplet(水滴)の衝突設定を行います:
     ``` swift
-    // ..以上省略..
+    // ..以上省略..            *** ↓ SKPhysicsContactDelegateの追加を忘れずに ***
     class GameScene: SKScene, SKPhysicsContactDelegate {
 
         private let dropletCategory: UInt32 = 0x1 << 1  // 水滴の衝突判定カテゴリを10(2進数)にする
