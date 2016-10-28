@@ -34,6 +34,7 @@
 3. 接続したiPhoneでサンプルのゲームが実行できることを確認する<br/>
 (画像参照)<br/>
 <img src="https://github.com/kojima/app-creator-challenge/blob/master/ios-game/run-the-example-app.png" height="240" />
+4. 実行ボタン横の停止ボタンをクリックして、実行を停止する
 
 ## 画面表示方向の設定
 下図に従って、画面の表示方向を横長(Landscape Left/Landscape Right)のみにする:<br/>
