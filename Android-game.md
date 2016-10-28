@@ -86,6 +86,8 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   ``` java
   package com.example.drop;
 
+  import com.badlogic.gdx.ApplicationAdapter;
+
   public class Drop extends ApplicationAdapter {
 
      @Override
