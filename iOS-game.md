@@ -174,7 +174,7 @@ override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         }
     }
     ```
-2. `didMove(to view:_)`メソッドの末尾に以下のように変更します:
+2. `didMove(to view:_)`メソッドの末尾に以下のようにコードを追加します:
     ``` swift
     override func didMove(to view: SKView) {
 
