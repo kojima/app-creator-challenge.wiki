@@ -10,7 +10,7 @@
 1. [Android Studio](https://developer.android.com/studio/index.html?hl=ja)(バージョン2.2以上)をインストール
 2. JAVA_HOME環境変数を設定する
  * 例: C¥Program Files¥Android¥Android Studio¥jre
-3. <a href="./libGDX.zip">ゲーム作成ツール(libGDX.zip)</a>をダウンロードして展開する
+3. <a href="https://github.com/kojima/app-creator-challenge/blob/master/android-game/libGDX.zip">ゲーム作成ツール(libGDX.zip)</a>をダウンロードして展開する
 
 ## ゲームプロジェクトを作成
 1. 「準備」の3で展開したフォルダ中の libGDX.bat ファイルをダブルクリックする(画像参照)<br/>
