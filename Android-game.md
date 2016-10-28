@@ -124,7 +124,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
 
      @Override
      public void create() {
-        // 64ピクセル x 64ピクセルの水滴とバケツの画像を読み込みます
+        // 64x64サイズの水滴とバケツの画像を読み込みます
         dropImage = new Texture(Gdx.files.internal("droplet.png"));
         bucketImage = new Texture(Gdx.files.internal("bucket.png"));
 
@@ -161,7 +161,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   ``` java
   @Override
   public void create() {
-      // 64ピクセル x 64ピクセルの水滴とバケツの画像を読み込みます
+      // 64x64サイズの水滴とバケツの画像を読み込みます
       dropImage = new Texture(Gdx.files.internal("droplet.png"));
       bucketImage = new Texture(Gdx.files.internal("bucket.png"));
 
@@ -199,7 +199,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
   ``` java
   @Override
   public void create() {
-      // 64ピクセル x 64ピクセルの水滴とバケツの画像を読み込みます
+      // 64x64サイズの水滴とバケツの画像を読み込みます
       dropImage = new Texture(Gdx.files.internal("droplet.png"));
       bucketImage = new Texture(Gdx.files.internal("bucket.png"));
 
@@ -219,7 +219,7 @@ Android Studioのプロジェクトタブから`Drop.java`を探し出し、ダ�
       // バケツをプログラムで扱うための四角形を生成します
       bucket = new Rectangle();
       bucket.x = 800 / 2 - 64 / 2; // 横方向の中心にバケツを配置します
-      bucket.y = 20; // バケツの左下が画面下端から20ピクセル離れた位置になるように配置します
+      bucket.y = 20; // バケツの左下が画面下端から20離れた位置になるように配置します
       bucket.width = 64;
       bucket.height = 64;
   }
@@ -488,7 +488,7 @@ public class Drop extends ApplicationAdapter {
 
    @Override
    public void create() {
-      // 64ピクセル x 64ピクセルの水滴とバケツの画像を読み込みます
+      // 64x64サイズの水滴とバケツの画像を読み込みます
       dropImage = new Texture(Gdx.files.internal("droplet.png"));
       bucketImage = new Texture(Gdx.files.internal("bucket.png"));
 
@@ -508,7 +508,7 @@ public class Drop extends ApplicationAdapter {
       // バケツをプログラムで扱うための四角形を生成します
       bucket = new Rectangle();
       bucket.x = 800 / 2 - 64 / 2; // 横方向の中心にバケツを配置します
-      bucket.y = 20; // バケツの左下が画面下端から20ピクセル離れた位置になるように配置します
+      bucket.y = 20; // バケツの左下が画面下端から20離れた位置になるように配置します
       bucket.width = 64;
       bucket.height = 64;
 
