@@ -39,6 +39,11 @@
 下図に従って、画面の表示方向を横長(Landscape Left/Landscape Right)のみにする:<br/>
 <img src="https://github.com/kojima/app-creator-challenge/blob/master/ios-game/device-orientation.png" height="240" />
 
+## サンプル要素の削除
+1. プロジェクトナビゲーター中の__GameScene.sks__をクリック(画像参照)
+2. 右側に表示されたシーンエディタ中から__helloLabel__をクリックして選択し、deleteキーで削除する(画像参照)<br/>
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/ios-game/delete-hellolabel.png" height="240" />
+
 ## `GameViewController`クラスの設定
 1. プロジェクトナビゲーター中の__GameViewController.swift__をクリック(画像参照)<br/>
 <img src="https://github.com/kojima/app-creator-challenge/blob/master/ios-game/navigator-gameviewcontroller.png" height="240" />
