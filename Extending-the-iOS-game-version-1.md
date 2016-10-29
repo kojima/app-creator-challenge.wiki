@@ -1,8 +1,8 @@
 # iPhoneの傾きを利用する
 iPhoneの傾きを利用して、[バケツで水滴をキャッチするゲーム](https://github.com/kojima/app-creator-challenge/wiki/iOS-game)のバケツを操作します
 
-# Core Motionを利用する
-## Core Motionの利用を開始する
+## Core Motionを利用する
+### Core Motionの利用を開始する
 Core Motionは、iPhoneの動き(motion)情報をプログラムで利用するためのライブラリ(機能群)です。Core Motionを利用することで、iPhoneの傾き情報をプログラム中で使うことができるようになります
 
 1. プロジェクトナビゲーターの中から、__GameScene.swift__をクリックします
@@ -44,7 +44,7 @@ Core Motionは、iPhoneの動き(motion)情報をプログラムで利用する�
     }
   ```
 
-## 傾きを利用してバケツを移動させる
+### 傾きを利用してバケツを移動させる
 `GameScene`クラスの`update`メソッドは、1秒間に約60回前後呼び出されます。このメソッド内でCore Motionから傾き情報を取得し、バケツを移動させる処理を行います。
 
 1. `update`メソッドに以下のようにコードを追加します:
