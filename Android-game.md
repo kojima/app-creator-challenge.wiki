@@ -600,6 +600,9 @@ public class Drop extends ApplicationAdapter {
 }
 ```
 
+## ゲームを発展させよう
+* [タッチの代わりにスマートフォンの傾きを利用してバケツを操作する](https://github.com/kojima/app-creator-challenge/wiki/Extending-the-Android-game-version-1)
+
 ## 参考: ゲームアセット
 * 水滴画像
  * https://www.box.com/s/peqrdkwjl6guhpm48nit
