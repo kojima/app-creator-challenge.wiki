@@ -460,5 +460,5 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
 * <a href="http://www.freesound.org/people/acclivity/sounds/28283/" target="_blank">雨の音</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC 3.0</a>)
 
 ### フリー利用可能なゲームアセット (※各アセットのライセンス要確認)
-* [OpenGameAsset.org](http://opengameart.org/)
-* [FreeSound.org](http://www.freesound.org/)
+* <a href="http://opengameart.org/" target="_blank">OpenGameAsset.org</a>
+* <a href="http://www.freesound.org/" target="_blank">FreeSound.org</a>
