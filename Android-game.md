@@ -612,3 +612,7 @@ public class Drop extends ApplicationAdapter {
  * http://www.freesound.org/people/junggle/sounds/30341/
 * 雨の音 ([CC 3.0](https://creativecommons.org/licenses/by/3.0/))
  * http://www.freesound.org/people/acclivity/sounds/28283/
+
+### フリー利用可能なゲームアセット (※各アセットのライセンス要確認)
+* [OpenGameAsset.org](http://opengameart.org/)
+* [FreeSound.org](http://www.freesound.org/)
