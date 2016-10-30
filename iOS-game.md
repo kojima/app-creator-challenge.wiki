@@ -454,14 +454,10 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
 * [タッチの代わりにiPhoneの傾きを利用してバケツを操作する](https://github.com/kojima/app-creator-challenge/wiki/Extending-the-iOS-game-version-1)
 
 ## 参考: ゲームアセット
-* 水滴画像
- * https://www.box.com/s/peqrdkwjl6guhpm48nit
-* バケツ画像
- * https://www.box.com/s/605bvdlwuqubtutbyf4x
-* 水滴が落ちる音 ([CC 3.0](https://creativecommons.org/licenses/by/3.0/))
- * http://www.freesound.org/people/junggle/sounds/30341/
-* 雨の音 ([CC 3.0](https://creativecommons.org/licenses/by/3.0/))
- * http://www.freesound.org/people/acclivity/sounds/28283/
+* <a href="https://www.box.com/s/peqrdkwjl6guhpm48nit" target="_blank">水滴画像</a>
+* <a href="https://www.box.com/s/605bvdlwuqubtutbyf4x" target="_blank">バケツ画像</a>
+* <a href="http://www.freesound.org/people/junggle/sounds/30341/" target="_blank">水滴が落ちる音</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC 3.0</a>)
+* <a href="http://www.freesound.org/people/acclivity/sounds/28283/" target="_blank">雨の音</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC 3.0</a>)
 
 ### フリー利用可能なゲームアセット (※各アセットのライセンス要確認)
 * [OpenGameAsset.org](http://opengameart.org/)
