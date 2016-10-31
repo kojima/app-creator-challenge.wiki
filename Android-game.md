@@ -41,7 +41,8 @@
 3. AndroidスマートフォンをPCに接続する
 3. 実行ボタンをクリック(画像参照)<br/>
 <img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/exec-program.png" height="320" style="margin: 16px"/>
-4. 1で接続したスマートフォンを選択して、「Finish」をクリック(画像参照)
+4. 1で接続したスマートフォンを選択して、「Finish」をクリック(画像参照)<br/>
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/select-target.png" height="320" style="margin: 16px"/>
 5. 背景が赤く、左下にアイコンが表示された画面がスマートフォンに表示されます(表示までに時間がかかります)<br/>
 <img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/first-sh.png" width="320" style="margin: 16px"/>
 
