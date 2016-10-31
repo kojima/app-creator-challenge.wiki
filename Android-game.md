@@ -39,9 +39,11 @@
 ## プロジェクトの実行
 1. (※事前準備: Androidスマートフォンを初めて開発に使用する場合は、[デベロッパーモード設定](https://github.com/kojima/app-creator-challenge/wiki/Enable-developer-mode)を行ってください)
 3. AndroidスマートフォンをPCに接続する
-3. 実行ボタンをクリック(画像参照)
+3. 実行ボタンをクリック(画像参照)<br/>
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/exec-program.png" height="320" style="margin: 16px"/>
 4. 1で接続したスマートフォンを選択して、「Finish」をクリック(画像参照)
-5. 背景が赤く、左下にアイコンが表示された画面がスマートフォンに表示されます(表示までに時間がかかります)
+5. 背景が赤く、左下にアイコンが表示された画面がスマートフォンに表示されます(表示までに時間がかかります)<br/>
+<img src="https://github.com/kojima/app-creator-challenge/blob/master/android-game/first-sh.png" width="320" style="margin: 16px"/>
 
 ## `AndroidLauncher`クラスの変更 (スタータークラスを設定する)
 1. Android Studioのプロジェクトタブから`AndroidLauncher.java`を探し出し、ダブルクリック(画像参照)<br/>
