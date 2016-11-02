@@ -386,3 +386,61 @@
   }
   ```
 実行すると、画面左下に'Welcome to Drop!!!(ようこそ水滴ゲームへ!!!) Tap anywhere to begin!(タップしてゲームスタート!)'と表示され、画面をタップすると水滴キャッチゲームが開始します。
+
+## スコアの追加
+1. ゲーム画面(`GameScreen`)にバケツがキャッチした水滴の数をスコアとして表示します。<br/>
+`GameScreen`クラスに、スコア管理用のフィールドを追加します:
+  ``` java
+
+  // ..以上省略..
+  public class GameScreen implements Screen {
+
+      final Drop game;
+
+      private Texture dropImage;
+      private Texture bucketImage;
+      private Sound dropSound;
+      private Music rainMusic;
+      private OrthographicCamera camera;
+      private Rectangle bucket;
+      private Array<Rectangle> raindrops;
+      private long lastDropTime;
+      private int dropsGathered = 0;  // ← このフィールドを追加します
+
+      // ..以下省略..
+  ```
+2. `render`メソッドに以下のようにコードを追加します:
+  ``` java
+    @Override
+    public void render(float delta) {
+
+        // ..途中省略..
+
+        // 新しいバッチを開始して、バケツとすべての水滴を描画します
+        game.batch.begin();
+        game.font.draw(game.batch, "Drops Collected: " + dropGathered, 0, 480);  // ← この行を追加します: スコアを表示するプログラム
+        game.batch.draw(bucketImage, bucket.x, bucket.y);
+        for(Rectangle raindrop: raindrops) {
+            game.batch.draw(dropImage, raindrop.x, raindrop.y);
+        }
+        game.batch.end();
+
+        // ..途中省略..
+
+        // 水滴を下に動かします。
+        // 画面下端に到達した水滴や、バケツに触れた水滴は削除します。
+        // 水滴がバケツに触れた場合は、水滴の効果音を再生します。
+        Iterator<Rectangle> iter = raindrops.iterator();
+        while(iter.hasNext()) {
+            Rectangle raindrop = iter.next();
+            raindrop.y -= 200 * Gdx.graphics.getDeltaTime();
+            if(raindrop.y + 64 < 0) iter.remove();
+            if(raindrop.overlaps(bucket)) {
+                dropGathered++;  // ← この行を追加します: スコアを1点増やすプログラム
+                dropSound.play();
+                iter.remove();
+            }
+        }
+    }
+  ```
+実行してゲームをプレイすると、バケツで水滴をキャッチする毎に画面左上のスコアが増えることが確認できます。
