@@ -123,7 +123,6 @@
       private var bucket: SKSpriteNode!
       private var score: SKLabelNode!  // スコア表示用のラベル          ← この行を追加する
       private var dropGathered = 0     // 水滴をキャッチした数を記録する  ← この行を追加する
-      private var motionManager = CMMotionManager()
 
       // ...以下省略...
   ```
@@ -173,7 +172,7 @@
             droplet = contact.bodyB.node!
         }
         if droplet != nil {
-            // スコアを1点追加し、画面のスコアを更新する
+            // スコアを1点追加し、画面のスコアを更新する            // ← この行を追加する
             dropGathered += 1                                // ← この行を追加する
             score.text = "Drops Collected: \(dropGathered)"  // ← この行を追加する
 
