@@ -108,3 +108,81 @@
 実行してメインメニュー画面をタップすると、ゲーム画面に切り替わることが確認できます。
 
 # スコア表示
+ゲーム画面に、バケツが水滴をキャッチした数をスコアとして表示します。
+
+1. `GameScene`クラスに、以下のようにスコアを記録するためのフィールドと、スコアを表示するラベルを管理するためのフィールドを追加します:
+  ``` swift
+
+  // ...以上省略...
+  class GameScene: SKScene, SKPhysicsContactDelegate {
+
+      private let dropletCategory: UInt32 = 0x1 << 1  // 水滴の衝突判定カテゴリを10(2進数)にする
+      private let bucketCategory: UInt32 = 0x1 << 0   // バケツの衝突判定カテゴリを01(2進数)にする
+
+      private var droplet: SKSpriteNode!
+      private var bucket: SKSpriteNode!
+      private var score: SKLabelNode!  // スコア表示用のラベル          ← この行を追加する
+      private var dropGathered = 0     // 水滴をキャッチした数を記録する  ← この行を追加する
+      private var motionManager = CMMotionManager()
+
+      // ...以下省略...
+  ```
+2. 続いて、`didMove(to view:_)`メソッド内に以下のコードを追加して、`score`ラベルをセットアップします:
+  ``` swift
+    override func didMove(to view: SKView) {
+
+        // ...途中省略...
+
+        bucket = SKSpriteNode(imageNamed: "bucket")
+        bucket.position.x = 0
+        bucket.position.y = -size.height * 0.5 + 40
+        // 64x64の正方形サイズの物理ボティーをバケツに設定する
+        bucket.physicsBody = SKPhysicsBody(rectangleOf: CGSize(width: 64.0, height: 64.0))
+        bucket.physicsBody?.affectedByGravity = false   // 重力の影響は受けないように設定
+        bucket.physicsBody?.categoryBitMask = bucketCategory    // 物理ボティーにバケツの衝突判定カテゴリを設定
+        bucket.physicsBody?.contactTestBitMask = dropletCategory    // 衝突検出対象を水滴の衝突判定カテゴリに設定
+        bucket.physicsBody?.collisionBitMask = 0    // 衝突しても衝突相手からの力を受けないように設定
+        addChild(bucket)
+
+        // ↓ 以下を追加する
+        // スコア表示用のラベルをセットアップする
+        score = SKLabelNode(text: "Drops Collected: \(dropGathered)")
+        score.fontColor = SKColor.white
+        score.fontSize = 20
+        score.horizontalAlignmentMode = .left
+        score.verticalAlignmentMode = .top
+        score.position = CGPoint(x: -size.width * 0.5 + 10, y: size.height * 0.5 - 10)
+        addChild(score)
+        // ↑ 以上を追加する
+
+        // 雨のBGMを繰り返し再生し続ける
+        run(SKAction.repeatForever(SKAction.playSoundFileNamed("rain.mp3", waitForCompletion: true)))
+
+        // ...途中省略...
+    }
+  ```
+3. 最後に、`didBegin(_ contact: _)`メソッド内に以下のコードを追加して、バケツと水滴が触れた際にスコアを加算します:
+  ``` swift
+    // バケツと水滴が衝突した際に呼び出される
+    func didBegin(_ contact: SKPhysicsContact) {
+        var droplet: SKNode!
+        // 衝突した2つの物体(bodyA/bodyB)のうちどちらが水滴なのかをチェックする
+        if contact.bodyA.categoryBitMask == dropletCategory {
+            droplet = contact.bodyA.node!
+        } else if contact.bodyB.categoryBitMask == dropletCategory {
+            droplet = contact.bodyB.node!
+        }
+        if droplet != nil {
+            // スコアを1点追加し、画面のスコアを更新する
+            dropGathered += 1                                // ← この行を追加する
+            score.text = "Drops Collected: \(dropGathered)"  // ← この行を追加する
+
+            // 水滴の効果音を再生し、水滴を画面から取り除く
+            droplet.run(SKAction.sequence([
+                            SKAction.playSoundFileNamed("drop.wav", waitForCompletion: false),
+                            SKAction.removeFromParent()
+                        ]))
+        }
+    }
+  ```
+実行してゲーム画面でプレイすると、バケツと水滴が触れた際にスコアが加算されていくことが確認できます。
