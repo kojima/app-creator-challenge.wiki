@@ -1,7 +1,7 @@
-# 画面遷移
-[水滴をキャッチするゲーム](https://github.com/kojima/app-creator-challenge/wiki/Android-game)に画面遷移(画面の切り替え)を加えます。
+# 画面遷移&スコア表示
+[水滴をキャッチするゲーム](https://github.com/kojima/app-creator-challenge/wiki/Android-game)に画面遷移(画面の切り替え)とスコア表示を加えます。
 
-画面遷移は、あらゆるゲームにおいて必要な仕組みです。
+画面遷移は、あらゆるゲームにおいて必要な仕組みです。また、スコア表示もゲームを盛り上げる重要な要素です。
 
 ## メインメニュー画面(`MainMenuScreen`)の作成
 メインメニュー画面(`MainMenuScreen`)は、ゲームのスタート画面です。ゲームのタイトルを表示したり、ゲームメニューを表示したりします。
